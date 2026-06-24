@@ -8,15 +8,15 @@ src/test/java/guru/qa/
   tests/   — LoginTest
 ```
 
+Тестируемое приложение: [one-page-form/login.html](https://qa-guru.github.io/one-page-form/login.html)
+
 ```bash
-./gradlew test -Dbase.url=https://autotests-cloud.github.io/newlearn-ui-tests
+./gradlew test -Dbase.url=https://qa-guru.github.io/one-page-form
 ```
 
 Selenoid ([selenoid.autotests.cloud](https://selenoid.autotests.cloud)):
 ```bash
 ./gradlew test \
-  -Dbase.url=https://autotests-cloud.github.io/newlearn-ui-tests \
+  -Dbase.url=https://qa-guru.github.io/one-page-form \
   -Dselenide.remote=https://user1:1234@selenoid.autotests.cloud/wd/hub
 ```
-
-Демо-страница логина для тестов: `docs/login/` (GitHub Pages).

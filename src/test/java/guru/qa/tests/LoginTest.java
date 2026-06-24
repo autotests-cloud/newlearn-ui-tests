@@ -7,8 +7,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Configuration.baseUrl;
-import static com.codeborne.selenide.Selenide.open;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Feature("Auth")
 class LoginTest {
@@ -17,15 +15,17 @@ class LoginTest {
 
     @BeforeEach
     void setUp() {
-        baseUrl = System.getProperty("base.url", "https://autotests-cloud.github.io/newlearn-ui-tests");
-        open("/");
+        baseUrl = System.getProperty("base.url", "https://qa-guru.github.io/one-page-form");
         loginPage = new LoginPage();
     }
 
     @Test
-    @DisplayName("Login page is visible")
-    void loginPageLoads() {
-        loginPage.openAt(baseUrl);
-        assertTrue(loginPage.isLoaded());
+    @DisplayName("Successful authorization")
+    void successfulAuthorizationTest() {
+        loginPage.open()
+                .typeUsername("user1")
+                .typePassword("password1")
+                .submit()
+                .shouldHaveWelcomeMessage("Welcome, user1!");
     }
 }

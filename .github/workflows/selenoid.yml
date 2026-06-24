@@ -20,7 +20,7 @@ jobs:
           SELENOID_PASSWORD: ${{ secrets.SELENOID_PASSWORD }}
         run: |
           ./gradlew test \
-            -Dbase.url=https://autotests-cloud.github.io/newlearn-ui-tests \
+            -Dbase.url=https://qa-guru.github.io/one-page-form \
             -Dselenide.remote=https://${SELENOID_USER}:${SELENOID_PASSWORD}@selenoid.autotests.cloud/wd/hub
       - name: Upload Allure results
         if: always()

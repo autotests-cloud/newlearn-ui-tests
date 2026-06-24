@@ -3,7 +3,7 @@
 Сгенерировано конструктором QA.Guru.
 
 **Стек:** Java + Gradle + JUnit 5 + Selenide + GitHub Actions + Selenoid + Jenkins + Allure TestOps
-**URL проекта:** `https://autotests-cloud.github.io/newlearn-ui-tests`
+**URL проекта:** `https://qa-guru.github.io/one-page-form`
 **Эталон:** `tests/references/java/gradle-junit5-selenide`
 
 ## Инфраструктура
