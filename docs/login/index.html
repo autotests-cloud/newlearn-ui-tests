@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — newlearn-ui-tests demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 400px; margin: 48px auto; padding: 0 16px; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    label { font-weight: 600; }
+    input, button { padding: 10px; font-size: 1rem; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Demo login</h1>
+  <form data-testid="login-form">
+    <label for="username">Username</label>
+    <input id="username" type="text" data-testid="username" autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" type="password" data-testid="password" autocomplete="current-password">
+    <button type="submit" data-testid="login-submit">Sign in</button>
+  </form>
+</body>
+</html>

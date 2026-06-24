@@ -1,0 +1,65 @@
+pipeline {
+    agent any
+
+    parameters {
+        choice(name: 'STACK', choices: ['java-gradle', 'java-maven', 'python'], description: 'Test stack')
+        string(name: 'BASE_URL', defaultValue: 'https://example.com', description: 'Application under test')
+        string(name: 'SELENOID_URL', defaultValue: 'http://selenoid:4444/wd/hub', description: 'Remote WebDriver hub')
+    }
+
+    environment {
+        ALLURE_RESULTS = "${WORKSPACE}/allure-results"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Test') {
+            steps {
+                script {
+                    if (params.STACK == 'java-gradle') {
+                        sh """
+                            ./gradlew clean test \
+                              -Dbase.url=${params.BASE_URL} \
+                              -Dselenide.remote=${params.SELENOID_URL}
+                        """
+                    } else if (params.STACK == 'java-maven') {
+                        sh """
+                            mvn -B clean test \
+                              -Dbase.url=${params.BASE_URL} \
+                              -Dselenium.remote=${params.SELENOID_URL}
+                        """
+                    } else {
+                        sh """
+                            export BASE_URL=${params.BASE_URL}
+                            export SELENIUM_REMOTE=${params.SELENOID_URL}
+                            uv run pytest
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('Allure TestOps') {
+            steps {
+                allure([
+                    includeProperties: false,
+                    jdk: '',
+                    properties: [],
+                    reportBuildPolicy: 'ALWAYS',
+                    results: [[path: 'build/allure-results'], [path: 'target/allure-results'], [path: 'allure-results']]
+                ])
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: '**/allure-results/**', allowEmptyArchive: true
+        }
+    }
+}
